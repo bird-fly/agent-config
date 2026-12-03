@@ -26,6 +26,7 @@ if ($ImportInstalledSkills) {
 
 & (Join-Path $scriptsDir "build-prompts.ps1") @scriptArgs
 & (Join-Path $scriptsDir "sync-skills.ps1") @scriptArgs -Mode $Mode
+& (Join-Path $scriptsDir "sync-multica-flow.ps1") @scriptArgs
 
 if (-not $SkipDoctor) {
   & (Join-Path $scriptsDir "doctor.ps1") @scriptArgs

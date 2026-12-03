@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stateFile": ".codex/multica-issue-flow-state.json",
+  "autoStatusUpdate": false,
+  "typePrefixes": {
+    "bug": "【Bug】",
+    "optimization": "【优化】",
+    "feature": "【需求】"
+  }
+}

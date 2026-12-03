@@ -70,7 +70,7 @@ if ($script:stateBackupExists) {
 
 trap {
   Restore-TestState
-  throw
+  throw $_
 }
 
 if (-not $testRootFull.StartsWith($generatedRootFull, [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -212,7 +212,7 @@ Assert-PathExists $claudeGenerated
 Assert-PathExists $openCodeGenerated
 Assert-Contains $codexGenerated "双模式智能切换"
 Assert-Contains $claudeGenerated "Skill 使用总则"
-Assert-Contains $openCodeGenerated "Windows shell 输出中文异常"
+Assert-Contains $openCodeGenerated "Shell 乱码时执行"
 Assert-Contains $codexGenerated "Codex 专属规则"
 Assert-Contains $claudeGenerated "Claude Code 专属规则"
 Assert-Contains $openCodeGenerated "openCode 专属规则"

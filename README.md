@@ -8,6 +8,33 @@
 
 ---
 
+## Codex 与 WorkBuddy 的 Multica 流程
+
+`multica-issue-flow` 的源文件统一维护在 `shared/skills/multica-issue-flow/`。Codex 的默认启用规则由 `clients/codex/rules/multica.md` 生成；WorkBuddy 的规则由 `clients/workbuddy/rules/workbuddy.md` 同步到用户 `USER.md` 的独立管理区块，保留已有偏好和其他技能。
+
+新电脑安装（需要 PowerShell 7、Git；运行流程还需要 Node.js 和已登录的 Multica CLI）：
+
+```powershell
+git clone --recursive https://github.com/bird-fly/agent-config.git
+cd agent-config
+Copy-Item setup.example.json setup.json
+.\setup.ps1 -Mode Copy
+```
+
+已有电脑若保留旧版 `setup.json`，将 `setup.example.json` 中的 `workbuddy` 客户端配置合并进去，再执行 setup。默认目录为 `~/.codex/skills/multica-issue-flow` 和 `~/.workbuddy/skills/multica-issue-flow`；WorkBuddy 无需再次上传 ZIP。重启客户端或创建新任务以加载规则。文件同步不等同于客户端端到端验收，WorkBuddy 新任务是否加载 USER.md 仍需实际确认。
+
+每个项目单独将技能中的 `project-config.example.json` 复制到 `<repo>/.codex/multica-issue-flow.json`，填入自己的项目 UUID；不要同步登录凭据、项目 ID 或本地状态到全局技能。实施类任务默认使用流程；纯咨询不创建 Issue；用户可明确让当前功能链退出跟踪。
+
+只重新部署这两端的流程（不清理其他本地技能）：
+
+```powershell
+.\scripts\build-prompts.ps1 -RepoRoot .
+.\scripts\sync-multica-flow.ps1 -RepoRoot .
+.\scripts\test-multica-sync.ps1 -RepoRoot .
+```
+
+同步脚本会备份并迁移早前安装器生成的 Codex `AGENTS.override.md`，使后续生成的 `AGENTS.md` 生效；自定义 override 保留并提示。`setup.json`、安装状态和生成结果不提交，规则源、技能源和 `setup.example.json` 需要提交并推送后，新电脑才能从远端获取。
+
 ## 🎯 核心特性
 
 - **一处编写，多处生效** - 共享规则和技能，自动同步到所有平台

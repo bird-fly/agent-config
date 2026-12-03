@@ -11,6 +11,10 @@
     "openCode": {
       "promptTarget": "%USERPROFILE%\\.openCode\\AGENTS.md",
       "skillsTarget": "%USERPROFILE%\\.openCode\\skills"
+    },
+    "workbuddy": {
+      "userProfileTarget": "%USERPROFILE%\\.workbuddy\\USER.md",
+      "skillsTarget": "%USERPROFILE%\\.workbuddy\\skills"
     }
   },
   "plugins": {

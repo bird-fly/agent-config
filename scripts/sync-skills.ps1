@@ -406,6 +406,8 @@ foreach ($clientDir in $clientDirs) {
         $skillMode = $specificMode
       }
     }
+    # Keep the cross-client workflow portable and compatible with the targeted merge sync.
+    if ($skillName -eq 'multica-issue-flow') { $skillMode = 'Copy' }
     
     # 使用新的同步逻辑
     $skillCenterFull = [System.IO.Path]::GetFullPath([Environment]::ExpandEnvironmentVariables($SkillCenterPath))
